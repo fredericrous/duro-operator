@@ -99,8 +99,8 @@ jobs:
       - name: Ensure greenspotter and ast-grep
         env:
           GH_TOKEN: ${{ github.token }}
-          GREENSPOTTER: "0.20.1"
-          GREENSPOTTER_SHA256: f14ec614e7304ef716b27ef8301f60d9295739e0a149399474c4f29b30a64c6b
+          GREENSPOTTER: "0.21.0"
+          GREENSPOTTER_SHA256: 2d3c64d7773a321b8dae93094ae4d6e3242ced7a8362c66a9307caf2cb28927e
           AST_GREP: "0.51.0"
           AST_GREP_SHA256: a7eead5552d3a8daad70f5d50d935da44bd0c138e946b5b0a96b1d38169fa639
         run: |
