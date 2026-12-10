@@ -69,14 +69,15 @@ spec:
               icon:
                 description: |-
                   Icon is the raw SVG string for the app icon. It is rendered by the
-                  dashboard as an inert image, so these limits are defence in depth: a size
-                  cap, and no script element, event-handler attribute or javascript: URL.
+                  dashboard as an inert image, so these limits are defence in depth, best effort: a size
+                  cap, and no script element, event-handler attribute or javascript: URL (an
+                  encoded javascript: or an srcdoc passes; the inert render is the real control).
                 maxLength: 16384
                 type: string
                 x-kubernetes-validations:
                 - message: 'icon must not contain a script element, an on*= event
                     attribute or a javascript: URL'
-                  rule: '!self.matches(''(?i)(<script|\\son[a-z]+\\s*=|javascript:)'')'
+                  rule: '!self.matches(''(?i)(<script|[\\s/]on[a-z]+\\s*=|javascript:)'')'
               name:
                 description: Name is the display name of the application
                 type: string

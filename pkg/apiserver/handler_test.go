@@ -75,16 +75,16 @@ func TestNewAppsHandler_ListsAppsAsJSON(t *testing.T) {
 	if len(got) != 2 {
 		t.Fatalf("got %d apps, want 2; body=%s", len(got), rr.Body.String())
 	}
-	// ID must be metadata.name, not spec.name.
+	// ID must be <namespace>/<metadata.name>, not spec.name.
 	byID := map[string]AppResponse{}
 	for _, a := range got {
 		byID[a.ID] = a
 	}
-	if byID["plex"].Name != "Plex" || byID["plex"].Priority != 10 {
-		t.Errorf("plex app mismatch: %+v", byID["plex"])
+	if byID["plex/plex"].Name != "Plex" || byID["plex/plex"].Priority != 10 {
+		t.Errorf("plex app mismatch: %+v", byID["plex/plex"])
 	}
-	if byID["grafana"].URL != "https://grafana.example" {
-		t.Errorf("grafana URL mismatch: %+v", byID["grafana"])
+	if byID["monitoring/grafana"].URL != "https://grafana.example" {
+		t.Errorf("grafana URL mismatch: %+v", byID["monitoring/grafana"])
 	}
 }
 
