@@ -55,13 +55,9 @@ spec:
             description: DashboardAppSpec defines the desired state of DashboardApp
             properties:
               category:
-                description: Category groups the app in the dashboard
-                enum:
-                - media
-                - ai
-                - productivity
-                - development
-                - admin
+                description: Category groups the app in the dashboard (free-form string,
+                  e.g. media, ai, automation, storage)
+                minLength: 1
                 type: string
               groups:
                 description: Groups defines which LDAP/OIDC groups can see this app
@@ -71,8 +67,16 @@ spec:
                 minItems: 1
                 type: array
               icon:
-                description: Icon is the raw SVG string for the app icon
+                description: |-
+                  Icon is the raw SVG string for the app icon. It is rendered by the
+                  dashboard as an inert image, so these limits are defence in depth: a size
+                  cap, and no script element, event-handler attribute or javascript: URL.
+                maxLength: 16384
                 type: string
+                x-kubernetes-validations:
+                - message: 'icon must not contain a script element, an on*= event
+                    attribute or a javascript: URL'
+                  rule: '!self.matches(''(?i)(<script|\\son[a-z]+\\s*=|javascript:)'')'
               name:
                 description: Name is the display name of the application
                 type: string
@@ -156,6 +160,13 @@ spec:
                   sync
                 format: date-time
                 type: string
+              observedGeneration:
+                description: |-
+                  ObservedGeneration is the generation of the DashboardApp spec that was
+                  last reconciled. If it matches metadata.generation, the spec has been
+                  fully processed and the controller can skip redundant work.
+                format: int64
+                type: integer
               ready:
                 description: Ready indicates if the app has been synced to the ConfigMap
                 type: boolean

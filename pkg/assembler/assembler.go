@@ -47,6 +47,13 @@ type AssemblyResult struct {
 	AppsJSON string
 }
 
+// TileID is the identity of a tile: `<namespace>/<name>`. A name alone is only
+// unique inside one namespace, so two DashboardApps with the same name in
+// different namespaces would otherwise shadow each other downstream.
+func TileID(namespace, name string) string {
+	return namespace + "/" + name
+}
+
 // Assemble processes all DashboardApps and produces a JSON array
 func (a *Assembler) Assemble(ctx context.Context, apps []dashboardv1alpha1.DashboardApp) (*AssemblyResult, error) {
 	entries := make([]AppEntry, 0, len(apps))
@@ -58,7 +65,7 @@ func (a *Assembler) Assemble(ctx context.Context, apps []dashboardv1alpha1.Dashb
 		}
 
 		entries = append(entries, AppEntry{
-			ID:       app.Name,
+			ID:       TileID(app.Namespace, app.Name),
 			Name:     app.Spec.Name,
 			URL:      app.Spec.URL,
 			Category: app.Spec.Category,
