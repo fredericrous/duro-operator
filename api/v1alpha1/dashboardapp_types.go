@@ -25,7 +25,7 @@ type DashboardAppSpec struct {
 	// encoded javascript: or an srcdoc passes; the inert render is the real control).
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:MaxLength=16384
-	// +kubebuilder:validation:XValidation:rule="!self.matches('(?i)(<script|[\\\\s/]on[a-z]+\\\\s*=|javascript:)')",message="icon must not contain a script element, an on*= event attribute or a javascript: URL"
+	// +kubebuilder:validation:XValidation:rule="!self.matches('(?i)(<script|[^a-z0-9_:.-]on[a-z]+\\\\s*=|javascript:)')",message="icon must not contain a script element, an on*= event attribute or a javascript: URL"
 	Icon string `json:"icon"`
 
 	// Groups defines which LDAP/OIDC groups can see this app (OR logic)

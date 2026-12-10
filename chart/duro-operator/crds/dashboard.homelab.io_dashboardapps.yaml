@@ -77,7 +77,7 @@ spec:
                 x-kubernetes-validations:
                 - message: 'icon must not contain a script element, an on*= event
                     attribute or a javascript: URL'
-                  rule: '!self.matches(''(?i)(<script|[\\s/]on[a-z]+\\s*=|javascript:)'')'
+                  rule: '!self.matches(''(?i)(<script|[^a-z0-9_:.-]on[a-z]+\\s*=|javascript:)'')'
               name:
                 description: Name is the display name of the application
                 type: string
