@@ -182,3 +182,37 @@ func TestAssembler_EmptyInput(t *testing.T) {
 		t.Fatalf("Failed to unmarshal empty AppsJSON: %v", err)
 	}
 }
+
+func TestAssembler_SameNameInTwoNamespaces(t *testing.T) {
+	a := NewAssembler(zap.New(zap.UseDevMode(true)))
+
+	mk := func(ns string) dashboardv1alpha1.DashboardApp {
+		return dashboardv1alpha1.DashboardApp{
+			ObjectMeta: metav1.ObjectMeta{Name: "jellyfin", Namespace: ns},
+			Spec: dashboardv1alpha1.DashboardAppSpec{
+				Name:     "Jellyfin " + ns,
+				URL:      "https://" + ns + ".example.com",
+				Category: "media",
+				Icon:     "<svg/>",
+				Groups:   []string{"friends"},
+			},
+		}
+	}
+
+	result, err := a.Assemble(context.Background(), []dashboardv1alpha1.DashboardApp{mk("media"), mk("kids")})
+	if err != nil {
+		t.Fatalf("Assemble() error = %v", err)
+	}
+	if len(result.Entries) != 2 {
+		t.Fatalf("expected 2 tiles, got %d", len(result.Entries))
+	}
+	ids := map[string]bool{}
+	for _, e := range result.Entries {
+		ids[e.ID] = true
+	}
+	for _, want := range []string{"media/jellyfin", "kids/jellyfin"} {
+		if !ids[want] {
+			t.Errorf("missing tile id %q, got %v", want, ids)
+		}
+	}
+}

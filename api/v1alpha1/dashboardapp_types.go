@@ -19,8 +19,13 @@ type DashboardAppSpec struct {
 	// +kubebuilder:validation:MinLength=1
 	Category string `json:"category"`
 
-	// Icon is the raw SVG string for the app icon
+	// Icon is the raw SVG string for the app icon. It is rendered by the
+	// dashboard as an inert image, so these limits are defence in depth, best effort: a size
+	// cap, and no script element, event-handler attribute or javascript: URL (an
+	// encoded javascript: or an srcdoc passes; the inert render is the real control).
 	// +kubebuilder:validation:Required
+	// +kubebuilder:validation:MaxLength=16384
+	// +kubebuilder:validation:XValidation:rule="!self.matches('(?i)(<script|[^a-z0-9_:.-]on[a-z]+\\\\s*=|javascript:)')",message="icon must not contain a script element, an on*= event attribute or a javascript: URL"
 	Icon string `json:"icon"`
 
 	// Groups defines which LDAP/OIDC groups can see this app (OR logic)

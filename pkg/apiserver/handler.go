@@ -12,6 +12,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	dashboardv1alpha1 "github.com/fredericrous/duro-operator/api/v1alpha1"
+	"github.com/fredericrous/duro-operator/pkg/assembler"
 )
 
 // AppResponse represents a single application in the API response.
@@ -51,7 +52,7 @@ func NewAppsHandler(reader client.Reader, log logr.Logger) http.Handler {
 		apps := make([]AppResponse, 0, len(appList.Items))
 		for _, item := range appList.Items {
 			apps = append(apps, AppResponse{
-				ID:       item.Name, // metadata.name
+				ID:       assembler.TileID(item.Namespace, item.Name),
 				Name:     item.Spec.Name,
 				URL:      item.Spec.URL,
 				Category: item.Spec.Category,
