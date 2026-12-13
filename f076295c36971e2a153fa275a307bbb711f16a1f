@@ -1,0 +1,18 @@
+greengate-provenance-v1
+commit bf49eb58fc0cfafddcdce8d5ebabd577cc2e4b46
+tree f076295c36971e2a153fa275a307bbb711f16a1f
+canon f520cdbb5abfa2f615200ad58b8785c0fb3bbd4d
+patch 60fe148972a93bef90d5ba0a1471211336a314e6
+plan docs/plans/2026-12-13-ci-runs-uncovered-test-steps.md e03db37562ed84d97561a1cb97130b1aca83ff5d368b1e96bd028a13cb2980bb
+review reviewed 3350703db2fd556651ef248621b07d980b0783c37a10bb15172b1af64127401e
+code-review backend reviewed 3350703db2fd556651ef248621b07d980b0783c37a10bb15172b1af64127401e
+code-review platform reviewed 3350703db2fd556651ef248621b07d980b0783c37a10bb15172b1af64127401e
+preview not-required
+producer greenbelay 6.31.0
+
+-----BEGIN SSH SIGNATURE-----
+U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg7UOvJ8myo4dhW907VFty7T/bUV
+RFQerK+MWJ4bjChwcAAAAUZ3JlZW5nYXRlLXByb3ZlbmFuY2UAAAAAAAAABnNoYTUxMgAA
+AFMAAAALc3NoLWVkMjU1MTkAAABAODKpcLMBYFx9OcVOmHEje3Z81IbN5ahzaeVYLOPvD8
+IE37l7VymvGchg+jQgryAnMT9ElcYvPgHGTJwgjzirBw==
+-----END SSH SIGNATURE-----
