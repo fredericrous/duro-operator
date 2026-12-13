@@ -139,8 +139,16 @@ jobs:
           echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
           # The checksums fix the files; the versions are compared too, so a
           # pin bump that forgets one of the two fails here, not later.
-          "$RUNNER_TEMP/tools/greenspotter" --version | grep -qx "greenspotter $GREENSPOTTER"
-          "$RUNNER_TEMP/tools/ast-grep" --version | grep -qx "ast-grep $AST_GREP"
+          for want in "greenspotter $GREENSPOTTER" "ast-grep $AST_GREP"; do
+            tool="${want%% *}"
+            rc=0
+            found="$("$RUNNER_TEMP/tools/$tool" --version)" || rc=$?
+            if [ "$rc" != 0 ] || [ "$found" != "$want" ]; then
+              shown="$(printf '%s' "$found" | tr '\n' ' ')"
+              echo "::error::$tool --version printed '$shown' (exit $rc), expected '$want'"
+              exit 1
+            fi
+          done
           "$RUNNER_TEMP/tools/greenspotter" --version
           "$RUNNER_TEMP/tools/ast-grep" --version
 
