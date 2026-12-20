@@ -27,6 +27,7 @@ jobs:
     # and ARC queue waits ran past the job itself. The public repo pays
     # nothing for ubuntu-latest, which ships make + gcc; Go comes from setup-go.
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       pull-requests: write

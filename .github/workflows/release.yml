@@ -21,6 +21,7 @@ jobs:
     name: Test
     # Hosted runners since 2026-09-21 (see pr.yml for why).
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
