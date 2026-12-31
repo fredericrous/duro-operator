@@ -1,5 +1,5 @@
 ---
-status: active
+status: done
 branch: prog/follow-ups/f445-duro-operator-live-checkout-gitignore-behind
 repos: [duro-operator]
 adrs: []
@@ -36,12 +36,16 @@ The wider ignore list the sibling operators carry (`*.out`, `coverage.html`, edi
 After `make test-coverage-meaningful` runs, `git status` no longer lists `cover.filtered.out`.
 
 ## Phases
-- [ ] Phase 1 — add the line `cover.filtered.out` to `.gitignore`, with this plan `docs/plans/2026-12-31-ignore-cover-filtered-out.md`; one pull request, merged on green.
-- [ ] Phase 2 — in the live checkout (its `.gitignore`; the result goes in `docs/programmes/follow-ups/f445-duro-operator-live-checkout-gitignore-behind.md` of decisions), once the merge is on origin/main: run `git fetch origin`, then check that the current branch is `main`, that `git diff HEAD` is still only that one line and that origin/main's `.gitignore` equals the working copy; then record the `git diff HEAD` output verbatim in the ticket's Resolution, and only after that `git restore .gitignore` and `git merge --ff-only origin/main`. Any other difference stops the step.
+- [x] Phase 1 — add the line `cover.filtered.out` to `.gitignore`, with this plan `docs/plans/2026-12-31-ignore-cover-filtered-out.md`; one pull request, merged on green. Two generated refreshes ride along: `.adr/packs/decisions.pack` (`greentopo add`, the vendored copy was behind) and the greengate block of `AGENTS.md` (`greengate agents-md`).
+- After the merge, tracked by the ticket and not by this file (Phase 2) — in the live checkout (its `.gitignore`; the result goes in `docs/programmes/follow-ups/f445-duro-operator-live-checkout-gitignore-behind.md` of decisions), once the merge is on origin/main: run `git fetch origin`, then check that the current branch is `main`, that `git diff HEAD` is still only that one line and that origin/main's `.gitignore` equals the working copy, that the index is empty, that there are no untracked files and that HEAD is an ancestor of origin/main; then record the `git diff HEAD` output verbatim in the ticket's Resolution, and only after that `git restore .gitignore` and `git merge --ff-only origin/main`. Any other difference stops the step.
 
 ## Verification
-- Phase 1: `git check-ignore -v cover.filtered.out` → exit 1 before, names `.gitignore:3` after.
-- Phase 2: `git status -sb` in the live checkout → clean, not behind. Recorded in the ticket's Resolution, since it follows the merge.
+- Phase 1: `git check-ignore -v cover.filtered.out` → exit 1 before, names `.gitignore:3` after. Actual: exit 1 with no output before; `.gitignore:3:cover.filtered.out` and exit 0 after.
+- Phase 1, the real target: `make -o test test-coverage-meaningful` on a real `cover.out` → `cover.filtered.out` (7874 bytes) written, `git status --short` empty. The `test` prerequisite itself failed here: the controller suite binds the fixed port 8080, in use on this host (`bind: address already in use`). This change does not touch it.
+- Phase 2: `git status -sb` in the live checkout → clean, not behind, HEAD equal to origin/main. Recorded in the ticket's Resolution, since it follows the merge.
+
+## Implementation review
+- implementation-review (opus): approve-with-changes; 4 findings, all plan text, fixed here: observed results, Phase 1 ticked, both refreshes named, the restore's extra checks. `deliberate:` the plan closes with this branch, because the live-checkout step has no commit here (66k, 29 s).
 
 ## Full reviews (reference)
 - backend round 1 (sonnet): approve-with-changes, 20k, 30 s. #1 medium, record the diff before the restore; #2 low, fetch and check the branch first; #3 low, a Code review line for decisions. All accepted and applied.
